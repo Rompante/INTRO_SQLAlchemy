@@ -26,3 +26,14 @@ def eneble_foreign(dbapi_connection, connection_record):
     cursor = dbapi_connection,cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
     cursor.close()
+
+# Inicializar o alembic
+alembic init alembic
+    # Cria a pasta almbic
+    # Cria o ficheiro alembic.ini
+# Configurar o almbic.ini com a base de dados que vai ficar associada
+# Configuarar
+# Criar o ficheiro de configuração
+alembic revision --autogenerate - "Create tables"
+# Migrar para a base de dados 
+alemic upgrade head
