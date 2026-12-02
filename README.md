@@ -32,8 +32,9 @@ alembic init alembic
     # Cria a pasta almbic
     # Cria o ficheiro alembic.ini
 # Configurar o almbic.ini com a base de dados que vai ficar associada
-# Configuarar
+# Configuarar env.py
+
 # Criar o ficheiro de configuração
-alembic revision --autogenerate - "Create tables"
+alembic revision --autogenerate -m "Mensagem explicativa"
 # Migrar para a base de dados 
-alemic upgrade head
+alembic upgrade head
