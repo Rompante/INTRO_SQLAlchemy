@@ -7,7 +7,7 @@ Base = declarative_base() # Diz a classe que ela vai ser uma tabela ser uma tabe
 
 @event.listens_for(db, "connect")
 def eneble_foreign(dbapi_connection, connection_record):
-    cursor = dbapi_connection,cursor()
+    cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
     cursor.close()
 
