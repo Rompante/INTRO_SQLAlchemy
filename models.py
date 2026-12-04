@@ -1,9 +1,11 @@
 from sqlalchemy import create_engine, Column, String, Integer, Boolean, ForeignKey, DateTime, event
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 db = create_engine("sqlite:///tasks.db")
 Base = declarative_base() # Diz a classe que ela vai ser uma tabela ser uma tabela de base dados
 
+Session = sessionmaker(bind=db, autocommit=False)
+session = Session() 
 
 @event.listens_for(db, "connect")
 def eneble_foreign(dbapi_connection, connection_record):
@@ -35,9 +37,25 @@ class Task(Base):
     user = Column("user",ForeignKey("users.id"))
     state = Column("state", String, default="pending")
 
-    def __init__(self,task,duration,start_date,user,state):
+    def __init__(self,task,duration,start_date,user,state="pending"):
         self.task = task
         self.duration = duration
         self.start_date = start_date
         self.user = user
         self.state = state
+
+    def save_task(self):
+        session.add(self)
+        session.commit()
+
+    def delete_task(self):
+        session.delete(self)
+        session.commit()
+
+    def update_task(self,task_up,duration_up,start_date_up,user_up,state_up):
+        self.task = task_up
+        self.duration = duration_up
+        self.start_date = start_date_up
+        self.user = user_up
+        self.state = state_up
+        session.commit()
